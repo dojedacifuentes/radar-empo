@@ -1,0 +1,9 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel/
+~$*.xlsx
+# Se genera desde data/avisos.xlsx en cada build.
+src/data/avisos.json

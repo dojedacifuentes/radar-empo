@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Tokens de diseño: los únicos colores y letras del sitio, con el nombre de su función.
+   Colores del manual de marca Empoderatech 1.0. Para cambiar uno, se cambia solo aquí. */
+@theme {
+  --color-*: initial;
+
+  --color-fondo: #00060f; /* noche */
+  --color-superficie: #0c1c38; /* tarjetas y paneles */
+  --color-linea: #2b4269; /* separadores; solo decorativo */
+  --color-borde: #6b83a8; /* borde de campos y botones */
+
+  --color-texto: #eef3fa;
+  --color-texto-suave: #b9c5d5;
+
+  /* Señales: comunican estado y siempre van con texto. */
+  --color-abierto: #9fd0fa; /* celeste claro */
+  --color-cierra-pronto: #ffc86b; /* ámbar */
+  --color-sin-confirmar: #b9c5d5; /* con borde punteado */
+  --color-cerrado: #8291a8;
+
+  /* Frambuesa: botón principal y marca de sección activa. No sirve para texto chico sobre noche. */
+  --color-accion: #be3455;
+  --color-accion-fuerte: #a32a48;
+  --color-accion-texto: #ffffff;
+
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-titular: "Bricolage Grotesque Variable", var(--font-sans);
+}
+
+/* Barrido del radar: una línea con estela que baja de norte a sur y aclara los puntos que cruza.
+   Solo se mueve con transform, para que no gaste batería. */
+@utility barrido {
+  background: linear-gradient(
+    to top,
+    var(--color-abierto) 2px,
+    rgb(159 208 250 / 0.3) 2px,
+    rgb(159 208 250 / 0.12) 5rem,
+    transparent 11rem
+  );
+  mix-blend-mode: screen;
+  animation: barrido 9s linear infinite;
+}
+
+@keyframes barrido {
+  from {
+    transform: translateY(-100%);
+  }
+  85%,
+  to {
+    transform: translateY(12rem);
+  }
+}
+
+/* «Abriendo…» espera un momento antes de aparecer: con buena conexión no alcanza a verse. */
+@utility abriendo {
+  animation: aparecer 0s 150ms both;
+}
+
+@keyframes aparecer {
+  from {
+    visibility: hidden;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-fondo);
+  }
+
+  /* En celular, lo que se elige con el teclado queda sobre la barra de abajo, no detrás. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Con el panel de filtros abierto, la página de atrás no se desplaza. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cierra-pronto);
+    outline-offset: 3px;
+  }
+
+  button,
+  select,
+  label {
+    cursor: pointer;
+  }
+}
