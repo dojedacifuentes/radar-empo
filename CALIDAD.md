@@ -1,6 +1,6 @@
-# Lista de verificación · Fase 7
+# Lista de verificación
 
-Revisión del 27 de diciembre de 2026, con los 175 avisos de la planilla. El sitio se probó compilado y en este computador, todavía sin publicar.
+Revisión del 27 de diciembre de 2026, con los 175 avisos de la planilla. Las secciones de contraste, internet lento y textos se probaron en un computador antes de publicar.
 
 ## Contraste y teclado
 
@@ -15,12 +15,12 @@ Revisión del 27 de diciembre de 2026, con los 175 avisos de la planilla. El sit
 
 ## Velocidad en celular (Lighthouse, sobre 100)
 
-| Página | Antes | Ahora |
-|---|---|---|
-| Avisos | 91 | 95 |
-| Ficha | 97 | 100 |
-| Mis avisos | 95 | 99 |
-| Panorama | 93 | 100 |
+| Página | Antes de la fase 7 | Después | Sitio publicado |
+|---|---|---|---|
+| Avisos | 91 | 95 | 98 |
+| Ficha | 97 | 100 | 96 |
+| Mis avisos | 95 | 99 | 97 |
+| Panorama | 93 | 100 | 93 |
 
 La nota de velocidad varía unos puntos entre una medición y otra. Accesibilidad, buenas prácticas y buscadores: 100 en las cuatro páginas.
 
@@ -43,8 +43,18 @@ La nota de velocidad varía unos puntos entre una medición y otra. Accesibilida
 | Fecha de los datos a la vista | En el inicio y en cada ficha |
 | Datos con más de 10 días | El inicio lo advierte desde el 7 de enero de 2027 |
 
+## Sitio publicado
+
+| Revisión | Resultado |
+|---|---|
+| Las 175 fichas abren y muestran su cargo | Cumple |
+| Filtros, volver atrás, enlaces compartidos y Panorama | Cumple |
+| Título, resumen e imagen para compartir | Están en la página y la imagen abre |
+| Una planilla con fecha nueva actualiza el sitio | Cumple, probado en una versión aparte |
+| Una planilla con una columna mal escrita no se publica | Cumple: se detiene y dice qué columna falta |
+
 ## Falta comprobar
 
 - En un teléfono de verdad.
 - Con un lector de pantalla de verdad: solo pasó la revisión automática.
-- La vista previa al compartir por WhatsApp: requiere que el sitio esté publicado.
+- La vista previa dentro de WhatsApp: basta enviarse el enlace de una ficha.
