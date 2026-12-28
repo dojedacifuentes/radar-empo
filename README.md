@@ -2,6 +2,8 @@
 
 Sitio con avisos de trabajo de todo Chile para estudiantes del curso «IA generativa para entornos laborales». Los avisos salen de una planilla Excel: al cambiarla, el sitio se actualiza solo.
 
+**Sitio:** https://radar-empo.vercel.app
+
 ## Actualizar los avisos
 
 1. Prepara la planilla nueva a partir de la actual, `data/avisos.xlsx`. Conserva:
